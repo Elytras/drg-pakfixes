@@ -30,7 +30,6 @@ Install with [MINT](https://github.com/trumank/mint). Add a pak by its local pat
 | `AdvancedDarknessFix_P.pak` | Advanced Darkness scans every actor of the level for lights once a second, a 2-5 ms frame each second. The scan is spread over frames. | Patch over | [Advanced Darkness Reloaded](https://mod.io/g/drg/m/advanced-darkness-reloaded) (modfile 2845447) | `a4bc101e` |
 | `AllyOutlinesFix_P.pak` | A teammate outlined only at the head; an empty resupply pod still outlined with "Disable Resupply Outline" on. | Patch over, anywhere | [Customizable Ally Outlines](https://mod.io/g/drg/m/customizable-ally-outlines) 1.7 | `9a60fa84` |
 | `BuildInspectorFix_P.pak` | The page rebuilt every row on every hub open (6-12 ms); a row is now remade only when its builds change. Adds an "Always show names" box, for player names with four players or fewer. | Patch over | [Build Inspector](https://mod.io/g/drg/m/build-inspector) (modfile 4191394) | `5aa7bf70` |
-| `BuyableMissions_P.pak` | A maintained build of Buyable Missions 2.0.5, whose author has left modding: biomes the menu did not know, such as Ossuary Depths, can be bought. | Replacement | [Buyable Missions](https://mod.io/g/drg/m/buyable-missions) 2.0.5 | `a2803e50` |
 | `CD2FrozenFix_P.pak` | An enemy's "Materials" override is lost when the enemy is frozen and thawed. | Patch over | Custom Difficulty 2, updates 17, 18 and 18f1: not on mod.io | `7c2d9ef7` |
 | `CD2VeteranFix_P.pak` | Enemies that CustomVeterans puts in another's place are not announced as spawned, so CD2's controls for their descriptor and other mods miss them. | Patch over | Custom Difficulty 2, update 18f1: not on mod.io | `9a05fb20` |
 | `ColorfulSugarFix_P.pak` | Red sugar draws plain grey from the second mission on. Checked on experimental: the sugar material keeps its parent in a second mission in a row. | Patch over | [Colorful Sugar](https://mod.io/g/drg/m/colorful-sugar) 1.0.2 | `c5997301` |
@@ -41,7 +40,6 @@ Install with [MINT](https://github.com/trumank/mint). Add a pak by its local pat
 | `EnemyRadarFix_P.pak` | A hub close could delete the settings file, so the radar lost its settings. The radar also re-added every dot to its canvas on every update. | Patch over | [Enemy Radar](https://mod.io/g/drg/m/enemy-radar) 2.2.1 | `fd1f143c` |
 | `HealthNumberFix_P.pak` | Searched every widget once a second for the mission HUD, all session (1.5 ms/s); reads it off the HUD actor. It no longer waits for the HUD all mission when the HUD is set up twice. | Patch over | [Health Number](https://mod.io/g/drg/m/health-number) 1.6 | `bfb1b556` |
 | `InsectSwarmFix_P.pak` | A honeycomb destroyed instead of killed left its swarm flying; the swarm now goes with the comb. Host only. | Base game | Base game | `faec5e23` |
-| `MagnificentMulesFix_P.pak` | The material list sorted by a Blueprint quicksort at every level load (most of a ~300 ms frame); sorted natively, same order. | Patch over | [Miracle's Magnificent M.U.L.E.s and More](https://mod.io/g/drg/m/miracles-magnificent-mules) 2.0.7 | `e4a9d17c` |
 | `MEVFix_P.pak` | MEV built for Custom Difficulty 2 without its hook on a game file: the pak carries its own asset registry, so CD2 finds MEV's 99 enemy descriptors on its own (checked on experimental: CD2 takes every one as a base enemy). The four Nuke spitball infectors get their tinted weak spots back, lost since Season 6. Every other MEV file is as MEV cooked it. | Replacement | More Enemy Variants 5.4: not on mod.io | `47d64279` |
 | `MissionTimerFix_P.pak` | The timer formatted in Blueprint every frame (4.6 ms/s); formatted natively and set only when it changes. | Patch over | [SimpleMissionTimer](https://mod.io/g/drg/m/simplemissiontimer) 0.4.3 | `112536cd` |
 | `MOTDFix_P.pak` | Message presets past slot 0 were not kept; the Stat Track page builds its history texts once a level, not on every show; with Kill Tracking off, a level end writes only the settings, not the whole stats history (14.8 MB for one player). | Patch over | [MOTD + Stat Track](https://mod.io/g/drg/m/motd-stattrack) 2.4.0 | `2ebec5f6` |
@@ -67,12 +65,9 @@ Mods that break on the experimental branch, built against its own game files.
 Notes:
 
 - **Host only** fixes do their work on the host; clients may install them, and they then do nothing.
-- `BuyableMissions_P.pak` still needs [Miracle Mod Manager](https://mod.io/g/drg/m/miracle-mod-manager). The mod
-  is required by all players, so everyone in the lobby runs this build in place of the mod.io one.
 - `CD2FrozenFix_P.pak`: Custom Difficulty 2 paints materials on each machine, so every player who runs CD2 wants it.
 
 ## Original authors
 
-Each patch carries edited copies of the original mod's Blueprints, and `BuyableMissions_P.pak` is a full rebuild of its
-mod. They are here because the fixes would otherwise go unshipped, not to replace anyone's work: if you are the
+Each patch carries edited copies of the original mod's Blueprints. They are here because the fixes would otherwise go unshipped, not to replace anyone's work: if you are the
 author of a mod listed above and want its fix or build taken down, open an issue and it will be removed.
