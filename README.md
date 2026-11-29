@@ -69,5 +69,5 @@ Notes:
 
 ## Original authors
 
-Each patch carries edited copies of the original mod's Blueprints. They are here because the fixes would otherwise go unshipped, not to replace anyone's work: if you are the
+A **Patch over** or **Replacement** fix carries edited copies of the original mod's Blueprints. They are here because the fixes would otherwise go unshipped, not to replace anyone's work: if you are the
 author of a mod listed above and want its fix or build taken down, open an issue and it will be removed.
