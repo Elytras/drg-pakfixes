@@ -3,8 +3,8 @@
 Pak mods for Deep Rock Galactic that fix bugs and performance problems in other mods and in the game
 itself. Byte patches for the game's executable live in [drg-bitfixes](https://github.com/Elytras/drg-bitfixes).
 
-The top-level paks are for the release build. The paks in [`experimental/`](experimental) are for the
-experimental branch only, now at CL-168013: `VanityEraserFix` is built against CL-168013, the other two against CL-165596 (no later build changed a file they ship): install them there and not on release.
+Every pak is for the release build, now Season 7 (CL-169161, checked 2026-12-03: no fix ships a game file that
+build changed). The three fixes that lived in `experimental/` during the Season 7 experimental moved to the top level.
 
 Every pak is compiled from C++ by AssetGen, in a private repo; the Commit column names the commit of the
 fix's source. All paks here were checked current against that repo's `main` at `9751dfad`.
@@ -12,7 +12,7 @@ fix's source. All paks here were checked current against that repo's `main` at `
 ## Install
 
 Install with [MINT](https://github.com/trumank/mint). Add a pak by its local path or by its raw URL,
-`https://github.com/Elytras/drg-pakfixes/raw/main/<Name>_P.pak` (`.../raw/main/experimental/<Name>_P.pak` for an experimental one). Then place it as its row says:
+`https://github.com/Elytras/drg-pakfixes/raw/main/<Name>_P.pak`. Then place it as its row says:
 
 - **Patch over:** the original mod stays installed. Put the fix **directly above** the original in the MINT
   list: the fix ships its own copy of some of the mod's files, and MINT keeps the copy of whichever mod is
@@ -28,6 +28,7 @@ Install with [MINT](https://github.com/trumank/mint). Add a pak by its local pat
 | Fix | What it fixes | Type | Original | Commit |
 | --- | --- | --- | --- | --- |
 | `AdvancedDarknessFix_P.pak` | Advanced Darkness scans every actor of the level for lights once a second, a 2-5 ms frame each second. The scan is spread over frames. | Patch over | [Advanced Darkness Reloaded](https://mod.io/g/drg/m/advanced-darkness-reloaded) (modfile 2845447) | `a4bc101e` |
+| `AllCampaignsList_P.pak` | The mod's list of assignments is fixed at its build, so Season 7's new ones (the four Proficiency Unlocks, Xmas 2026 and its Old Hats and Tattoo) do not show. Builds the board's side list at each Space Rig load from every campaign the game ships, so later ones show too; Retirement and class campaigns are left to the game. Also restores the 50 campaigns the game dropped (events since Xmas 2020, Seasons 2 to 6, Relics of Hoxxes included), rebuilt from their old files rather than shipped as copies; finished ones stay finished. Works alone, or with the original, which then also adds its own custom hat assignment. Checked in game: 108 assignments alone, 109 with the original, none twice. | Replacement or patch over | [All Previous Campaigns Available](https://mod.io/g/drg/m/all-previous-campaigns-available) 1.8.0 (checked with; current is 1.15.1) | `0de6fdf8` |
 | `AllyOutlinesFix_P.pak` | A teammate outlined only at the head; an empty resupply pod still outlined with "Disable Resupply Outline" on. | Patch over, anywhere | [Customizable Ally Outlines](https://mod.io/g/drg/m/customizable-ally-outlines) 1.7 | `9a60fa84` |
 | `BuildInspectorFix_P.pak` | The page rebuilt every row on every hub open (6-12 ms); a row is now remade only when its builds change. Adds an "Always show names" box, for player names with four players or fewer. | Patch over | [Build Inspector](https://mod.io/g/drg/m/build-inspector) (modfile 4191394) | `5aa7bf70` |
 | `CD2FrozenFix_P.pak` | An enemy's "Materials" override is lost when the enemy is frozen and thawed. | Patch over | Custom Difficulty 2, updates 17, 18 and 18f1: not on mod.io | `7c2d9ef7` |
@@ -46,21 +47,13 @@ Install with [MINT](https://github.com/trumank/mint). Add a pak by its local pat
 | `MPBLevelCapFix_P.pak` | The Greenbeard Helper's "Under Level" box stopped at 300; it now goes to 10000. | Patch over | [More Players Balanced](https://mod.io/g/drg/m/more-players-balanced) 4.1.2 | `3655a288` |
 | `OptionsAudioFix_P.pak` | The hitch on the escape menu's Options button: the audio-output row listed the system's audio devices 2 + 4n times for n devices; now once. | Base game | Base game | `efed4287` |
 | `PlayerTitleFix_P.pak` | Searched every widget for the Space Rig HUD once a second (1.9 ms/s); keeps the HUD it found. | Patch over | [Custom Player Title](https://mod.io/g/drg/m/custom-player-title) 1.0 | `988b0d3b` |
+| `SeasonChallengesFix_P.pak` | The game crashes at launch: the mod ships the pre-Season 7 season settings, which lack Season 7. Rebuilt on Season 7's settings with the mod's one change, 5 active challenges. | Replacement | [Season Challenges Expanded](https://mod.io/g/drg/m/season-challenges-expanded) 1.2 | `75703545` |
 | `SpectatorCamFix_P.pak` | Every player's spectator camera traced each frame with nobody spectating (6.7 ms/s); a camera ticks only while viewed. | Patch over | [Better Spectator](https://mod.io/g/drg/m/better-spectator-reloaded) (modfile 2845449) | `988b0d3b` |
 | `StatTrackerFix_P.pak` | On a client the tracker could stay on a HUD the server had replaced, out of sight; it is put back on the current one. Not yet checked in game. | Patch over | [Live Mission Stat Tracker +](https://mod.io/g/drg/m/live-mission-stat-tracker-plus) 1.7.0 | `15e17406` |
 | `TemperatureNumberFix_P.pak` | Searched every widget once a second for the mission HUD, all session on the Space Rig (2 ms/s); reads it off the HUD actor. It no longer waits for the HUD all mission when the HUD is set up twice. | Patch over | [Temperature Number](https://mod.io/g/drg/m/temperature-number) 1.1.6 | `bfb1b556` |
-| `TerrainSyncFix_P.pak` | Two multiplayer terrain desyncs: a client sees an alien egg without its egg-sack terrain, or keeps the Caretaker vault's placeholder terrain (it blocks shots, and standing on it drops you through the map). Host only. Install through MINT, never loose in `Paks`. Release only: Season 7 (the experimental branch) fixes both in the game, so leave it off there. | Base game | Base game | `43e1016a` |
+| `TerrainSyncFix_P.pak` | Two multiplayer terrain desyncs: a client sees an alien egg without its egg-sack terrain, or keeps the Caretaker vault's placeholder terrain (it blocks shots, and standing on it drops you through the map). Host only. Install through MINT, never loose in `Paks`. **No longer needed:** Season 7 (CL-169161) fixes both in the game, so remove it; the pak stays here only so old links keep working. | Base game | Base game | `43e1016a` |
+| `VanityEraserFix_P.pak` | The game crashes at load: the mod ships the pre-Season 7 vanity settings (`GD_Vanity`), which Season 7 changed (the tattoo preview and two category icons are gone). Season 7's settings with the mod's one change, no DLC-locked items. **Keep the original on**: the unlocks are the original's, so this alone does nothing. **Put it above the original** (or give it a higher priority number): below it, the game still crashes. Checked on the Season 7 experimental (CL-165596, CL-166125): with the original and the fix above it, the game reaches the Space Rig and the class and armor locks read empty; with the fix below it, the game crashes at load; the fix alone leaves every lock in place. The vanity screens are not yet looked at. Rebuilt on CL-168013's settings, which reorder the category icons; not yet loaded on that build. | Patch over | [Vanity Restriction Eraser](https://mod.io/g/drg/m/vanity-restriction-eraser) 5.1.1 (5.0 too) | `d00aed0c` |
 | `WeaponRangesFix_P.pak` | The bug check, ten times a second, walked every pawn of the level and restyled every flying one. It now lists the pawns once a second and works on the flying enemies it has cached. | Patch over | [Visible Weapon Ranges](https://mod.io/g/drg/m/visible-weapon-ranges) 2.0.1 | `89826240` |
-
-## Experimental fixes (CL-165596 to CL-168013)
-
-Mods that break on the experimental branch, built against its own game files.
-
-| Fix | What it fixes | Type | Original | Commit |
-| --- | --- | --- | --- | --- |
-| `experimental/SeasonChallengesFix_P.pak` | The game crashes at launch: the mod ships release's season settings, which on experimental drop Season 7. Rebuilt on experimental's settings with the mod's one change, 5 active challenges. | Replacement | [Season Challenges Expanded](https://mod.io/g/drg/m/season-challenges-expanded) 1.2 | `75703545` |
-| `experimental/VanityEraserFix_P.pak` | The game crashes at load: the mod ships release's vanity settings (`GD_Vanity`), which on experimental drop the tattoo preview and two category icons. Experimental's settings with the mod's one change, no DLC-locked items. **Keep the original on**: the unlocks are the original's, so this alone does nothing. **Put it above the original** (or give it a higher priority number): below it, the game still crashes. Checked on experimental (CL-165596, CL-166125): with the original and the fix above it, the game reaches the Space Rig and the class and armor locks read empty; with the fix below it, the game crashes at load; the fix alone leaves every lock in place. The vanity screens are not yet looked at. Rebuilt on CL-168013's settings, which reorder the category icons; not yet loaded on that build. | Patch over | [Vanity Restriction Eraser](https://mod.io/g/drg/m/vanity-restriction-eraser) 5.1.1 (5.0 too) | `d00aed0c` |
-| `experimental/AllCampaignsList_P.pak` | The mod's list of assignments is fixed at its build, so experimental's new ones (the four Proficiency Unlocks, Xmas 2026 and its Old Hats and Tattoo) do not show. Builds the board's side list at each Space Rig load from every campaign the game ships, so later ones show too; Retirement and class campaigns are left to the game. Also restores the 50 campaigns the game dropped (events since Xmas 2020, Seasons 2 to 6, Relics of Hoxxes included), rebuilt from their old files rather than shipped as copies; finished ones stay finished. Works alone, or with the original, which then also adds its own custom hat assignment. Checked in game: 108 assignments alone, 109 with the original, none twice. | Replacement or patch over | [All Previous Campaigns Available](https://mod.io/g/drg/m/all-previous-campaigns-available) 1.8.0 (checked with; current is 1.15.1) | `0de6fdf8` |
 
 Notes:
 
